@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#041925">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>损友快跑 · 清名桥的第十一盏灯</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="g-mark" viewBox="0 0 52 46"><path d="M4 28a22 22 0 0 1 44 0M9 28a17 17 0 0 1 34 0M1 30h50M9 35h34M17 40h18M23 44h6"/><path fill="currentColor" d="M26 14l1.8 5.4L33 21l-5.2 1.8L26 28l-1.9-5.2L19 21l5.1-1.6Z"/></symbol>
+<symbol id="g-arrow" viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></symbol>
+<symbol id="g-audioon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="g-audiooff" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="g-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="g-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="g-hold" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3.2"/></symbol>
+<symbol id="g-shield" viewBox="0 0 24 24"><path d="M3.8 5.8 12 3l8.2 2.8v5.4c0 3.7-3.2 7.6-8.2 10-5-2.4-8.2-6.3-8.2-10zM12 7v9m-3-5h6"/></symbol>
+<symbol id="g-optic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="g-motion" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="1.7" transform="rotate(-18,12,12)"/><path d="M2 7q0-4 6-5m14 15q0 4-6 5M7 12.7l.3.9"/></symbol>
+<symbol id="g-reload" viewBox="0 0 24 24"><path d="M20.5 7A9 9 0 1 0 21 15m0-12v5h-5M10 17V9l2-3 2 3v8z"/></symbol>
+<symbol id="g-repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6.2M4 4v6h6"/></symbol>
+<symbol id="g-camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="g-book" viewBox="0 0 24 24"><path d="M12 19q-5-3-10-1V5q5-2 10 1 5-3 10-1v13q-5-2-10 1V6"/></symbol>
+<symbol id="g-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="g-lantern" viewBox="0 0 24 24"><path d="M9 4h6M9 17h6M12 17v5M12 2v2"/><rect x="5" y="6" width="14" height="9" rx="4"/><ellipse cx="12" cy="10.5" rx="3.2" ry="4.5"/></symbol>
+</svg>
+<main id="stage" data-mode="load" aria-label="清名桥的第十一盏灯">
+  <canvas id="base" aria-hidden="true"></canvas>
+  <video id="film" playsinline webkit-playsinline preload="none" muted></video>
+  <div id="shade"></div>
+  <canvas id="fx" aria-label="点按或按住发光纸鸢射击"></canvas>
+  <div id="load"><svg><use href="#g-mark"/></svg><strong>清名桥</strong><span id="loadline">正在点亮运河两岸</span></div>
+  <div id="corner" class="row">
+    <button id="stamp" class="soft" hidden>同游票</button>
+    <button id="audio" class="ico" title="声音 (M)" aria-label="关闭声音"><svg><use href="#g-audioon"/></svg></button>
+    <button id="screen" class="ico" title="切换全屏" aria-label="切换全屏"><svg><use href="#g-expand"/></svg></button>
+    <button id="pause" class="ico" title="暂停 (Esc)" aria-label="暂停"><svg><use href="#g-hold"/></svg></button>
+  </div>
+  <section id="brand" class="row">
+    <svg class="logo"><use href="#g-mark"/></svg>
+    <div><strong>损友快跑</strong><i>南长街特别篇</i></div>
+  </section>
+  <section id="menu">
+    <div class="overline"><span>无锡</span><em></em>南长街 · 清名桥</div>
+    <h1>第十一盏灯</h1>
+    <p>线上练准头，击中水里的倒影。<br>线下约战，在南长街一起点亮整座桥。</p>
+    <div class="menuactions row">
+      <button id="begin" class="primary">线上训练<svg><use href="#g-arrow"/></svg></button>
+      <button id="field" class="primary field"><svg><use href="#g-optic"/></svg>好友 AR 对战</button>
+      <button id="help" class="flat"><svg><use href="#g-book"/></svg>玩法</button>
+    </div>
+    <div id="record"></div>
+  </section>
+  <section id="foot" class="row">
+    <button id="credits">AI 辅助创作<span> · </span>制作手记</button>
+    <button id="visit"><svg><use href="#g-mark"/></svg>游桥看景<svg><use href="#g-arrow"/></svg></button>
+  </section>
+  <section id="hud">
+    <div id="progress">
+      <div class="row"><svg><use href="#g-lantern"/></svg><b id="lights">0</b><i> / 11</i><span id="leg">南长街</span></div>
+      <div id="ticks"></div>
+      <div id="score">0 分</div>
+    </div>
+    <div id="clock"><span id="time">01:30</span><small id="event">寻灯</small></div>
+    <div id="prompt" role="status"></div>
+    <div id="resource">
+      <div id="hpRow" class="row"><span>灯能</span><i><em></em></i><b>150</b></div>
+      <button class="magazine" id="reload" aria-label="换弹"><div><b id="ammo">18</b><i id="cap">/ 18</i></div><span><svg><use href="#g-reload"/></svg><span id="reloadText">换弹 R</span></span></button>
+    </div>
+    <div id="ops">
+      <button id="motion" aria-label="陀螺仪瞄准"><svg><use href="#g-motion"/></svg><span>陀螺仪</span></button>
+      <button id="optic" aria-label="开镜"><svg><use href="#g-optic"/></svg><span>开镜</span></button>
+      <button id="defend" aria-label="护盾"><svg><use href="#g-shield"/></svg><span>护盾 Q</span></button>
+    </div>
+    <button id="trigger" aria-label="体感模式开火">开火</button>
+  </section>
+  <div id="finish" class="center"><svg><use href="#g-mark"/></svg><strong>十一盏，亮了。</strong></div>
+  <div id="float" role="status"></div>
+  <section id="boat">
+    <div class="subtitle" id="sub"></div>
+    <button id="skip" class="soft">跳过<svg><use href="#g-arrow"/></svg></button>
+  </section>
+  <section id="end">
+    <span class="overline" id="endcaption"></span><h2 id="endname"></h2>
+    <div id="rank"></div><div id="report"></div>
+    <div id="endactions" class="row">
+      <button class="primary" id="again"><svg><use href="#g-repeat"/></svg>再来一局</button>
+      <button class="primary field" id="meet"><svg><use href="#g-optic"/></svg>约战好友</button>
+    </div>
+    <div class="row extras">
+      <button id="savecard">保存夜航票</button>
+      <button id="lunar">挑战追月</button><button id="replay">回看过桥</button>
+      <button class="leave">回到码头</button>
+    </div>
+  </section>
+  <section id="tour">
+    <button class="leave ico" aria-label="回到码头"><svg><use href="#g-close"/></svg></button>
+    <div id="caption"><div class="overline">无锡 · 古运河</div><h2 id="capTitle"></h2><p id="capInfo"></p></div>
+    <div id="touractions" class="row">
+      <button id="eye" class="soft">船头</button><button id="air" class="soft">俯瞰</button>
+      <button id="floatLamp" class="soft">熄灯</button><button id="board" class="soft"><svg><use href="#g-play"/></svg>乘船</button>
+      <button id="picture" class="ico" aria-label="保存照片"><svg><use href="#g-camera"/></svg></button>
+    </div>
+  </section>
+  <aside id="modal" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="ico" id="back" aria-label="关闭"><svg><use href="#g-close"/></svg></button>
+      <div id="sectionTag" class="overline"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="copy"></div>
+      <div id="kitbox"><div class="row kitrow"><span>选择光笔</span><small>沿用《损友快跑》三种射击节奏</small></div>
+        <div class="row" id="kits"></div>
+      </div>
+      <div class="row panelactions">
+        <button class="primary" id="proceed">继续</button>
+        <button class="leave flat">回到码头</button>
+      </div>
+    </div>
+  </aside>
+  <div id="notice" role="status" hidden></div>
+</main>
+<script>/*GAME*/</script>
+</body></html>
+

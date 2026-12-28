@@ -1,0 +1,10 @@
+{
+  "name": "eleven-lights-qingming-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "损友快跑 · 清名桥的第十一盏灯，南长街线上训练与好友 AR 对战",
+  "type": "module",
+  "scripts": { "test": "node qa/rules.mjs", "build": "node build.mjs" },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "esbuild": "0.28.2", "qrcode": "1.5.4" }
+}

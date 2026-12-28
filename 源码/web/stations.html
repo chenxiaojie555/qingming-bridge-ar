@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'">
+<title>南长街　·　现场补给牌</title><style>
+@font-face{font-family:Canal;src:url(data:font/ttf;base64,/*FONT*/)}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+:root{--sea:#082430;--gold:#ffd797;--paper:#fff2d6;--serif:Canal,'Songti SC',serif;--qr:420px}
+body{color:var(--paper);background:var(--sea);font:16px/1.7 system-ui,'Microsoft YaHei',sans-serif}
+main{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(90deg,#021423e8,#092830bf 45%,#0214233d),url(data:image/webp;base64,/*SHORE*/) center/cover}
+aside{padding:clamp(24px,6vw,100px);align-self:center;max-width:760px}
+h1{font:clamp(36px,4.6vw,80px)/1.25 var(--serif);letter-spacing:.025em;margin:14px 0 30px}
+.eyebrow{display:block;font:15px var(--serif);letter-spacing:.2em;color:var(--gold)}
+aside p{font-size:clamp(14px,1.16vw,20px);margin:14px 0}
+aside small{display:block;opacity:.89;line-height:1.65;max-width:44em}
+nav,.tools{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0}
+button,a{display:inline-flex;border-radius:3px;background:#071e2bd6;color:inherit;text-decoration:none;font-size:16px;padding:12px 20px;border:1px solid #f8ddb765;cursor:pointer;align-items:center;font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
+button:hover,a:hover{border-color:#fff}button[aria-pressed=true],#print{background:#bb482f}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #b33e2d,inset 0 0 0 4px #ffedce70}
+
+figure{margin:0;padding:28px 12px;display:grid;place-items:center}
+.pass{padding:4.5%;width:min(93%,620px,65svh);color:#08232d;background:#fff;display:none;border-radius:6px;box-shadow:0 12px 50px #04121d52}
+.chosen{display:block}header,footer{display:flex;align-items:center;justify-content:space-between}
+header span{font-size:clamp(11px,1.2vw,17px);letter-spacing:.13em}
+header strong{font:clamp(32px,4vw,70px)/1 Georgia,serif;color:#a83921}
+header h2{font:clamp(24px,2.3vw,38px)/1.25 var(--serif)}
+.code{margin:12% auto;width:78%;aspect-ratio:1}
+.code svg{width:100%;height:auto;display:block}
+footer{flex-direction:column}
+footer b{font:clamp(19px,1.57vw,32px) var(--serif)}
+footer em{font:clamp(12px,1.03vw,18px)/2 var(--serif);color:#74412e}
+footer p{font-size:clamp(8px,.79vw,13px);color:#384e56}
+#stand{position:fixed;inset:0;background:white;color:var(--sea);overflow:auto;text-align:center;z-index:8}
+#stand .code{margin:max(42px,calc(var(--qr)*.2)) auto 0;width:var(--qr)}
+#stand label{display:block;padding:10px}
+#stand h2{display:block;margin-top:calc(var(--qr)*.21)}
+#standLine{width:calc(var(--qr)*.625);margin:15px auto;height:17px;border:2px solid;border-top:0}
+#stand button{color:#fff}#stand p{margin:auto auto 20px;max-width:520px;font-size:13px}
+@media(max-width:870px){main{grid-template-columns:1fr}aside{padding:32px 24px 0}aside p{margin:10px 0}figure{padding:22px 12px 38px}.pass{width:min(94vw,520px)}.tools,nav{margin:16px 0}button,a{padding:.6em .95em;font-size:14px}h1{margin-bottom:14px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body,main,figure{display:block;background:none;margin:0;padding:0}
+  aside,#stand{display:none!important}
+  article.pass{display:flex;flex-direction:column;break-after:page;padding:0;box-shadow:none;width:210mm;height:296mm;justify-content:space-between}
+  article.pass:last-child{break-after:auto}header{margin:12mm 16mm 0;border-bottom:.38mm solid #ad7242;padding-bottom:5mm}
+  header h2{font-size:30pt}header strong{font-size:57pt}header span{font-size:13pt}
+  .code{flex:none;width:160mm;height:160mm;margin:auto}
+  footer{margin:0 16mm 14mm;padding-top:6mm;border-top:.38mm solid #ad7242}
+  footer b{font-size:20pt}footer em{font-size:13pt}footer p{font-size:10pt}
+}
+</style></head>
+<body><main><aside><span class="eyebrow">损友快跑　/　清名桥的第十一盏灯</span>
+<h1>现场补给牌</h1>
+<p>房主选「手机开房 → 场地补给 → 实体牌」，按房间设置摆好 A、B 或 C 牌。等局内提示亮起，在约定站位瞄准牌面，停稳半秒。</p>
+<nav aria-label="选择补给点"><button data-i="0" aria-pressed="true">A　南长街</button><button data-i="1" aria-pressed="false">B　清名桥</button><button data-i="2" aria-pressed="false">C　南下塘</button></nav>
+<div class="tools"><button id="print">打印三张牌</button><button id="board">屏幕展示</button><a href="开始游戏.html">回码头</a></div>
+<small>A4 纵向，按实际尺寸打印，关闭页眉页脚。黑色码区宽 16 厘米，保留四周白边。建议让镜头与牌正对，距离在 1.25 米内。</small>
+<p><small>牌面只含游戏内的点位编号。地名是游戏标记。请在获准的开阔场地原地使用，不上桥、不临水、不占道。开房扫码请用房主手机上的临时邀请。</small></p>
+</aside><figure><!--CARDS--></figure></main>
+<section hidden id="stand"><div id="stamp"></div><h2></h2><div id="standLine"></div>
+<label>用直尺把上方标线调到 10 厘米<br><input type="range" min="160" max="1240" id="size" value="420" aria-label="补给码显示尺寸"></label>
+<p>确保黑色码区宽 16 厘米且四边留白完整。窄屏请改用横屏平板、电脑或打印。</p>
+<button id="dismiss">收起</button></section>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),stand=$('#stand');
+all('nav button').forEach((b,i)=>b.onclick=()=>{
+ all('.pass').forEach((p,j)=>p.classList.toggle('chosen',i===j));
+ all('nav button').forEach((q,j)=>q.setAttribute('aria-pressed',String(i===j)))
+});
+$('#print').onclick=()=>window.print();
+$('#board').onclick=()=>{
+ $('#stamp').replaceChildren($('.chosen .code').cloneNode(true));
+ $('#stand h2').textContent=$('.chosen footer b').textContent;
+ stand.hidden=false;$('#size').value=Math.min(560,innerWidth*.69,innerHeight*.63);$('#size').oninput();stand.scrollTop=0;$('#size').focus({preventScroll:true})
+};
+$('#size').oninput=function(){document.documentElement.style.setProperty('--qr',this.value+'px')};
+$('#dismiss').onclick=()=>{stand.hidden=true;$('#board').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!stand.hidden)$('#dismiss').click()})
+</script></body></html>
